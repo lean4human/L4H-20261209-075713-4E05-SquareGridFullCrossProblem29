@@ -24,6 +24,30 @@
           "value": "确定方格图的独立集必含完整十字的渐近密度阈值是否为八分之三。原题的肯定答案也将确定无限方格图的奇独立密度。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence entry at zero is immaterial to the tail and the n ≥ 1 domain. At n = 1 or n = 2 a cross is impossible and the witness εₙ = 4/n makes the density hypothesis impossible. At every larger size the degree check restricts a witness to the interior.",
+        "correspondence": {
+          "conclusion": "There exists a grid vertex with four distinct neighbors, all in S. Its degree is exactly four because each path factor contributes at most two neighbors.",
+          "correspondence": "Fin n relabels a path on n vertices. All subsets of the finite vertex set have finset representatives with the same cardinality. The two path graphs and their box product implement the paper's grid, and the universal adjacency implication places its entire witnessed neighborhood in S.",
+          "definitions": "Pₙ is the path on n vertices, Gₙ is its Cartesian square, and the four neighbors are distinct vertices in the open neighborhood of one interior vertex.",
+          "hypotheses": "Choose one real null sequence. For every positive integer n and every independent subset S of the n by n grid, test the real lower bound (3/8 + εₙ)n² ≤ |S|.",
+          "reviewer": "site-review-5jgUq1tZQXAvKV9Em8bEJXAnRguoSe7jqdvoXifs6tg",
+          "scope": "This is the affirmative assertion of finite square-grid Problem 29. The remark on p. 27 derives an infinite-grid density consequence. Conjecture 28 varies the dimension of an infinite grid and has a separate statement.",
+          "source_statement": "arXiv:2510.01897v1, §6.1, printed and PDF p. 27, Problem 29: “Does there exist a sequence ϵₙ with limₙ→∞ ϵₙ = 0, such that any (3/8 + ϵₙ) n² independent vertices of Pₙ □ Pₙ contain all the four neighbors of some vertex?”"
+        },
+        "dependencies": "The frozen target uses Mathlib pathGraph, the Cartesian graph product, IsIndepSet, finite set cardinality and real Tendsto. The fixed proof uses a zero-padded finite counting argument in TrureTuring and supplies its own correction sequence.",
+        "domains": "Positive natural side length, finite vertex pairs, arbitrary independent finsets on those pairs, and a single sequence of real numbers tending to zero.",
+        "evidence": {
+          "audit_sha256": "6c7aeaf174c1317fd14a208aabded660271f6b1846a0a6e1313e04074aadc501",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db352246f6fa5525e0e321589ced0badb4df89dd8c75ea55ab24bb725957d52a"
+        },
+        "nonvacuity": "For εₙ = 4/n, the threshold is at most n²/2 once n ≥ 32. A checkerboard color class of size at least n²/2 is independent, qualifies at each such size and contains all four neighbors of an opposite-color interior vertex.",
+        "preparer": "site-publication-a85ae1c4c7e1c818687ae3c36102b2a86663dfac",
+        "reviewer": "site-review-5jgUq1tZQXAvKV9Em8bEJXAnRguoSe7jqdvoXifs6tg",
+        "source_sha256": "479ed3591ddd5adfcb78f0c7eea50a21cec8086e6c0bcc1fa85a10b025c7acac",
+        "target_digest": "e914a60800358fee766944a62cf38651cb1fa6139df66bd54a9758cf94b0d885"
+      },
       "source": {
         "authors": [
           "Yair Caro",
@@ -37,7 +61,7 @@
         "revision": "a85ae1c4c7e1c818687ae3c36102b2a86663dfac",
         "sha256": "479ed3591ddd5adfcb78f0c7eea50a21cec8086e6c0bcc1fa85a10b025c7acac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e914a60800358fee766944a62cf38651cb1fa6139df66bd54a9758cf94b0d885"
     }
   }
