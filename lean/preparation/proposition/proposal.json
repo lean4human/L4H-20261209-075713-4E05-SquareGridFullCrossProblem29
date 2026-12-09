@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P_n$ be the path on $n$ vertices and let $G_n=P_n\\mathbin{\\square}P_n$ be its Cartesian square.",
+      "id": "finite-square-grid",
+      "lean_fragment": "def squareGridProblem29 (n : ℕ) : SimpleGraph (Fin n × Fin n) :=\n  SimpleGraph.pathGraph n □ SimpleGraph.pathGraph n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real sequence $(\\varepsilon_n)_{n\\ge1}$ with $\\varepsilon_n\\to0$ such that for every $n\\ge1$",
+      "id": "vanishing-real-correction",
+      "lean_fragment": "∃ ε : ℕ → ℝ, Tendsto ε atTop (nhds 0) ∧\n    ∀ (n : ℕ) (S : Finset (Fin n × Fin n)), 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An independent set contains no adjacent pair.",
+      "id": "independent-subset",
+      "lean_fragment": "∀ (n : ℕ) (S : Finset (Fin n × Fin n)), 1 ≤ n →\n      (squareGridProblem29 n).IsIndepSet (S : Set (Fin n × Fin n)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|S|\\ge \\left(\\frac38+\\varepsilon_n\\right)n^2",
+      "id": "inclusive-density-threshold",
+      "lean_fragment": "((3 / 8 : ℝ) + ε n) * (n : ℝ) ^ 2 ≤ (S.card : ℝ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "contains all four neighbors of some vertex of $G_n$?",
+      "id": "four-neighbors-in-the-set",
+      "lean_fragment": "∃ v : Fin n × Fin n, 4 ≤ ((squareGridProblem29 n).neighborSet v).ncard ∧\n          ∀ w, (squareGridProblem29 n).Adj v w → w ∈ S",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a85ae1c4c7e1c818687ae3c36102b2a86663dfac",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the affirmative assertion with one real correction sequence for every positive side length and every independent set meeting the threshold. The conclusion requires four distinct grid neighbors of a single vertex, all in the set.",
+      "credit": "Yair Caro, Mirko Petruševski, Riste Škrekovski and Zsolt Tuza pose Problem 29 in arXiv:2510.01897v1, §6.1, p. 27. Their Corollary 12 and Figure 3 give the infinite-grid lower bound 3/8 and Corollary 12 gives the upper bound 5/13. TrureTuring later supplies the affirmative proof of the finite problem in OddGrid.result.",
+      "motivation": "The authors construct an odd independent set of density 3/8 in the infinite planar grid. They ask whether a vanishing correction to density 3/8 forces the four neighbors of a vertex to occur together in any sufficiently large ordinary independent set on the finite square grid.",
+      "statement": "Let $P_n$ be the path on $n$ vertices and let $G_n=P_n\\mathbin{\\square}P_n$ be its Cartesian square. Does there exist a real sequence $(\\varepsilon_n)_{n\\ge1}$ with $\\varepsilon_n\\to0$ such that for every $n\\ge1$, every independent set $S\\subseteq V(G_n)$ with\n$$\n|S|\\ge \\left(\\frac38+\\varepsilon_n\\right)n^2\n$$\ncontains all four neighbors of some vertex of $G_n$?",
+      "title": "Caro, Petruševski, Škrekovski and Tuza’s Problem 29 on Full Crosses in Dense Square-Grid Independent Sets"
+    },
+    "zh": {
+      "contribution": "目标将肯定回答写成同一个实数修正序列下的蕴涵，对每个正整数边长及每个达到阈值的独立集生效，结论要求同一顶点的四个不同方格邻点都属于该集。",
+      "credit": "Yair Caro、Mirko Petruševski、Riste Škrekovski 与 Zsolt Tuza 在 arXiv:2510.01897v1 第 6.1 节第 27 页提出问题 29。推论 12 和图 3 给出无限方格的密度下界 3/8，推论 12 给出上界 5/13。TrureTuring 随后以 OddGrid.result 证明有限方格命题。",
+      "motivation": "作者在无限平面方格构造了密度为 3/8 的奇独立集，并询问在有限方格中，密度达到 3/8 加趋零修正的一般独立集是否必含某个顶点的全部四个邻点。",
+      "statement": "设 $P_n$ 是有 $n$ 个顶点的路径图，$G_n=P_n\\mathbin{\\square}P_n$ 是其笛卡尔平方。是否存在趋于零的实数序列 $(\\varepsilon_n)_{n\\ge1}$，使得对每个正整数 $n$，任意满足\n$$\n|S|\\ge \\left(\\frac38+\\varepsilon_n\\right)n^2\n$$\n的独立集 $S\\subseteq V(G_n)$ 都包含 $G_n$ 中某个顶点的全部四个邻点？",
+      "title": "Caro、Petruševski、Škrekovski 与 Tuza 的问题 29：方格图的稠密独立集是否含有完整十字"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-075713-4E05-SquareGridFullCrossProblem29",
+  "review_scope": {
+    "boundary_cases": "The sequence entry at zero is immaterial to the tail and the n ≥ 1 domain. At n = 1 or n = 2 a cross is impossible and the witness εₙ = 4/n makes the density hypothesis impossible. At every larger size the degree check restricts a witness to the interior.",
+    "correspondence": {
+      "conclusion": "There exists a grid vertex with four distinct neighbors, all in S. Its degree is exactly four because each path factor contributes at most two neighbors.",
+      "correspondence": "Fin n relabels a path on n vertices. All subsets of the finite vertex set have finset representatives with the same cardinality. The two path graphs and their box product implement the paper's grid, and the universal adjacency implication places its entire witnessed neighborhood in S.",
+      "definitions": "Pₙ is the path on n vertices, Gₙ is its Cartesian square, and the four neighbors are distinct vertices in the open neighborhood of one interior vertex.",
+      "hypotheses": "Choose one real null sequence. For every positive integer n and every independent subset S of the n by n grid, test the real lower bound (3/8 + εₙ)n² ≤ |S|.",
+      "reviewer": "site-review-5jgUq1tZQXAvKV9Em8bEJXAnRguoSe7jqdvoXifs6tg",
+      "scope": "This is the affirmative assertion of finite square-grid Problem 29. The remark on p. 27 derives an infinite-grid density consequence. Conjecture 28 varies the dimension of an infinite grid and has a separate statement.",
+      "source_statement": "arXiv:2510.01897v1, §6.1, printed and PDF p. 27, Problem 29: “Does there exist a sequence ϵₙ with limₙ→∞ ϵₙ = 0, such that any (3/8 + ϵₙ) n² independent vertices of Pₙ □ Pₙ contain all the four neighbors of some vertex?”"
+    },
+    "dependencies": "The frozen target uses Mathlib pathGraph, the Cartesian graph product, IsIndepSet, finite set cardinality and real Tendsto. The fixed proof uses a zero-padded finite counting argument in TrureTuring and supplies its own correction sequence.",
+    "domains": "Positive natural side length, finite vertex pairs, arbitrary independent finsets on those pairs, and a single sequence of real numbers tending to zero.",
+    "nonvacuity": "For εₙ = 4/n, the threshold is at most n²/2 once n ≥ 32. A checkerboard color class of size at least n²/2 is independent, qualifies at each such size and contains all four neighbors of an opposite-color interior vertex.",
+    "preparer": "site-publication-a85ae1c4c7e1c818687ae3c36102b2a86663dfac",
+    "reviewer": "site-review-5jgUq1tZQXAvKV9Em8bEJXAnRguoSe7jqdvoXifs6tg",
+    "source_sha256": "479ed3591ddd5adfcb78f0c7eea50a21cec8086e6c0bcc1fa85a10b025c7acac",
+    "target_digest": "e914a60800358fee766944a62cf38651cb1fa6139df66bd54a9758cf94b0d885"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Caro",
+      "Mirko Petruševski",
+      "Riste Škrekovski",
+      "Zsolt Tuza"
+    ],
+    "locator": "§6.1, Problem 29, printed p. 27 (PDF page 27), with the motivating paragraph on p. 26.",
+    "path": "README.md",
+    "prior_credit": "Caro, Petruševski, Škrekovski and Tuza posed Problem 29. Their Corollary 12 and Figure 3 establish the 3/8 lower bound for the odd independence density of the infinite square grid via a periodic construction and give the upper bound 5/13.",
+    "revision": "a85ae1c4c7e1c818687ae3c36102b2a86663dfac",
+    "sha256": "479ed3591ddd5adfcb78f0c7eea50a21cec8086e6c0bcc1fa85a10b025c7acac"
+  },
+  "source_digest": "479ed3591ddd5adfcb78f0c7eea50a21cec8086e6c0bcc1fa85a10b025c7acac",
+  "sources": {
+    "README.md": {
+      "sha256": "479ed3591ddd5adfcb78f0c7eea50a21cec8086e6c0bcc1fa85a10b025c7acac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Combinatorics.SimpleGraph.Prod\nimport Mathlib.Topology.Instances.Real.Lemmas\n\nopen Filter\n\n/- Statement adapted from TrureTuring, D5/S3/Combinatorics/OddIndependence/OddGridDefs.lean\n   at 837f9c718ae0607cf45876459311ba4677717d22. -/\n\n/-- The Cartesian product of two paths on `n` vertices. -/\ndef squareGridProblem29 (n : ℕ) : SimpleGraph (Fin n × Fin n) :=\n  SimpleGraph.pathGraph n □ SimpleGraph.pathGraph n\n\n/-- The affirmative assertion of Problem 29, arXiv:2510.01897v1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ ε : ℕ → ℝ, Tendsto ε atTop (nhds 0) ∧\n    ∀ (n : ℕ) (S : Finset (Fin n × Fin n)), 1 ≤ n →\n      (squareGridProblem29 n).IsIndepSet (S : Set (Fin n × Fin n)) →\n      ((3 / 8 : ℝ) + ε n) * (n : ℝ) ^ 2 ≤ (S.card : ℝ) →\n        ∃ v : Fin n × Fin n, 4 ≤ ((squareGridProblem29 n).neighborSet v).ncard ∧\n          ∀ w, (squareGridProblem29 n).Adj v w → w ∈ S\n",
+    "state": "preparing",
+    "target_digest": "e914a60800358fee766944a62cf38651cb1fa6139df66bd54a9758cf94b0d885"
+  },
+  "target_id": "proposition"
+}
