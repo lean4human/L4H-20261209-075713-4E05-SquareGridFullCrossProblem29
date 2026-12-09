@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-075713-4E05-SquareGridFullCrossProblem29",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_n$ be the path on $n$ vertices and let $G_n=P_n\\mathbin{\\square}P_n$ be its Cartesian square. Does there exist a real sequence $(\\varepsilon_n)_{n\\ge1}$ with $\\varepsilon_n\\to0$ such that for every $n\\ge1$, every independent set $S\\subseteq V(G_n)$ with\n$$\n|S|\\ge \\left(\\frac38+\\varepsilon_n\\right)n^2\n$$\ncontains all four neighbors of some vertex of $G_n$?",
+          "title": "Caro, Petruševski, Škrekovski and Tuza’s Problem 29 on Full Crosses in Dense Square-Grid Independent Sets",
+          "value": "Asks whether 3/8 is the asymptotic density threshold for independent sets in square grids to force a full cross. An affirmative answer also determines the infinite square grid’s odd independence density."
+        },
+        "zh": {
+          "statement": "设 $P_n$ 是有 $n$ 个顶点的路径图，$G_n=P_n\\mathbin{\\square}P_n$ 是其笛卡尔平方。是否存在趋于零的实数序列 $(\\varepsilon_n)_{n\\ge1}$，使得对每个正整数 $n$，任意满足\n$$\n|S|\\ge \\left(\\frac38+\\varepsilon_n\\right)n^2\n$$\n的独立集 $S\\subseteq V(G_n)$ 都包含 $G_n$ 中某个顶点的全部四个邻点？",
+          "title": "Caro、Petruševski、Škrekovski 与 Tuza 的问题 29：方格图的稠密独立集是否含有完整十字",
+          "value": "确定方格图的独立集必含完整十字的渐近密度阈值是否为八分之三。原题的肯定答案也将确定无限方格图的奇独立密度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yair Caro",
+          "Mirko Petruševski",
+          "Riste Škrekovski",
+          "Zsolt Tuza"
+        ],
+        "locator": "§6.1, Problem 29, printed p. 27 (PDF page 27), with the motivating paragraph on p. 26.",
+        "path": "README.md",
+        "prior_credit": "Caro, Petruševski, Škrekovski and Tuza posed Problem 29. Their Corollary 12 and Figure 3 establish the 3/8 lower bound for the odd independence density of the infinite square grid via a periodic construction and give the upper bound 5/13.",
+        "revision": "a85ae1c4c7e1c818687ae3c36102b2a86663dfac",
+        "sha256": "479ed3591ddd5adfcb78f0c7eea50a21cec8086e6c0bcc1fa85a10b025c7acac"
+      },
+      "state": "preparing",
+      "target_digest": "e914a60800358fee766944a62cf38651cb1fa6139df66bd54a9758cf94b0d885"
+    }
+  }
 }
