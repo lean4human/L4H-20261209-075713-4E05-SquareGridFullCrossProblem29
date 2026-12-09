@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 1 the graph is a singleton and for n = 2 all vertices have degree two. Interior degree four first occurs at n = 3.",
+      "clause": "finite-square-grid",
+      "conclusion": "The witness and each of its neighbors belong to this same finite n by n Cartesian square.",
+      "definitions": "Fin n labels n path vertices and the box product joins pairs by a path edge in one coordinate with the other fixed.",
+      "dependencies": "Mathlib pathGraph and box product supply the adjacency, also explicitly used in OddGrid.result at the fixed commit.",
+      "hypotheses": "Both path factors have the same side length n as in the two copies of Pₙ in Problem 29.",
+      "nonvacuity": "Every positive side length yields n² vertices and from side three onward the product has vertices of degree four.",
+      "quantifiers": "The same graph construction is used for every positive integer side length n in the target.",
+      "scope_and_credit": "The finite planar grid is Pₙ □ Pₙ in the authors' Problem 29 on p. 27, with the grid family also introduced in §3 on p. 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The entry ε 0 is unused and has no effect on the limit. Changing finitely many positive entries can cover small sizes without affecting convergence.",
+      "clause": "vanishing-real-correction",
+      "conclusion": "One witness sequence simultaneously supplies the asserted threshold-to-cross implication at all admitted sizes.",
+      "definitions": "Tendsto ε atTop (nhds 0) on ℕ into ℝ is convergence of the real sequence to zero.",
+      "dependencies": "The source explicitly asks for the vanishing sequence, and the fixed proof establishes its example with tendsto_const_div_atTop_nhds_zero_nat.",
+      "hypotheses": "The density implication uses ε at the same positive n. The source puts no additional sign or monotonicity restriction on ε.",
+      "nonvacuity": "The fixed theorem uses εₙ = 4/n. For n ≥ 32 a checkerboard class meets the resulting threshold, so the sequence permits witnesses for arbitrarily large grids.",
+      "quantifiers": "The existential choice of ε comes before the universal side length and independent set, so it is shared across all cases.",
+      "scope_and_credit": "The existential quantifier and convergence come from Problem 29. The explicit correction 4/n is supplied by OddGrid.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty and singleton sets are within the domain. For the witness 4/n, neither can meet the threshold at any positive side length.",
+      "clause": "independent-subset",
+      "conclusion": "The four neighbors certified at the end must all be elements of the same independent finset quantified in the hypothesis.",
+      "definitions": "Coercing the finset to a set preserves membership, and IsIndepSet excludes adjacent pairs in that set.",
+      "dependencies": "The last paragraph of p. 26 explicitly considers admitting vertices with two selected neighbors, and p. 27 asks about independent vertices.",
+      "hypotheses": "Ordinary independence is the only structural assumption on S. Sets allowing two selected neighbors of a vertex are included.",
+      "nonvacuity": "A whole checkerboard class is independent even though interior vertices of the other class have four selected neighbors.",
+      "quantifiers": "After ε and n are fixed, the assertion ranges over every finset of grid vertices satisfying the independence and size conditions.",
+      "scope_and_credit": "The paper studies odd independence elsewhere. Problem 29 asks about arbitrary independent sets and derives an odd-independence consequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target allows real thresholds between consecutive integers via comparison with the actual integer cardinality. Rounding an existential asymptotic threshold can also be absorbed in an O(1/n²) correction.",
+      "clause": "inclusive-density-threshold",
+      "conclusion": "Every set at or above the bound must contain the cross. At a nonnegative integral threshold, testing exact size is equivalent by taking subsets of that size.",
+      "definitions": "S.card and n are cast to ℝ so that 3/8, εₙ and the full product use real arithmetic.",
+      "dependencies": "The constant 3/8 and factor n² are given in Problem 29. The periodic construction in Corollary 12 and Figure 3 motivates that density.",
+      "hypotheses": "The Lean ordering places the threshold on the lower side of ≤, and includes equality with the cardinality.",
+      "nonvacuity": "At n = 32 and εₙ = 4/n the threshold is 512, attained by either checkerboard class, and all n ≥ 32 have qualifying classes.",
+      "quantifiers": "For each positive n, the same numerical lower bound is tested against the cardinality of every independent S.",
+      "scope_and_credit": "The paper supplies the threshold question. The padded counting proof gives the sufficient correction and handles equality via a strict gap above its upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A corner or side vertex has degree below four and cannot satisfy the cardinality conjunct. The degree condition also rules out empty neighborhoods.",
+      "clause": "four-neighbors-in-the-set",
+      "conclusion": "There is a vertex with four distinct open neighbors and every one belongs to S, as required by the words all the four neighbors.",
+      "definitions": "neighborSet v is the open neighborhood. Its cardinality is at most four by the product adjacency, so the lower bound forces exactly four.",
+      "dependencies": "Problem 29 gives the four-neighbor requirement. OddGridPadding.cross_of_padded in the fixed proof recovers the witnessed grid center and neighborhood.",
+      "hypotheses": "Independence of S is used before concluding the cross. With all four neighbors in S, independence also forces the center outside S.",
+      "nonvacuity": "At n ≥ 3 one can take an interior vertex and include its four neighbors in an independent set. Large checkerboard classes also meet the proved threshold.",
+      "quantifiers": "The center is existential for each qualifying n and S, and the membership requirement quantifies over all its neighbors.",
+      "scope_and_credit": "Problem 29 specifies this finite conclusion. The infinite-grid remark uses the fact that an odd independent set cannot contain four neighbors of an interior vertex.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db352246f6fa5525e0e321589ced0badb4df89dd8c75ea55ab24bb725957d52a",
+  "repository": "lean4human/L4H-20261209-075713-4E05-SquareGridFullCrossProblem29",
+  "reviewer_operation": "site-review-5jgUq1tZQXAvKV9Em8bEJXAnRguoSe7jqdvoXifs6tg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the archived arXiv:2510.01897v1 pp. 26–27 against the frozen README and Target. Every positive n and every qualifying ordinary independent S are covered after choosing one real sequence with limit zero. The real cardinality inequality is inclusive and the degree check plus universal adjacency condition requires exactly the complete four-neighbor cross. The p. 26 motivation explicitly permits two selected neighbors. The p. 27 infinite-grid remark follows separately using Corollary 12. The four paper authors pose the finite question and the fixed TrureTuring proof answers it affirmatively.",
+  "source_digest": "479ed3591ddd5adfcb78f0c7eea50a21cec8086e6c0bcc1fa85a10b025c7acac",
+  "target_id": "proposition"
+}
